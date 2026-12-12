@@ -1,0 +1,31 @@
+{
+  "name": "mountain-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run docs:dev --",
+    "studio:build": "vite build --config studio/vite.config.mjs && vite build --config studio/vite.config.mjs --mode reader",
+    "test:studio": "node studio/studio.test.mjs && node studio/accounts.test.mjs",
+    "docs:dev": "npm run studio:build && vitepress dev docs --host 127.0.0.1 --port 5173",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "build": "npm run docs:build",
+    "preview": "npm run docs:preview"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@toast-ui/editor": "3.2.2",
+    "@vitejs/plugin-vue": "5.2.4",
+    "js-yaml": "4.3.3",
+    "lucide-vue-next": "^0.544.0",
+    "markdown-it": "^14.3.3",
+    "minisearch": "7.2.0",
+    "sass-embedded": "^1.89.1",
+    "vite": "5.4.21",
+    "vitepress": "1.6.4",
+    "vitepress-theme-teek": "1.6.3",
+    "vue": "^3.5.16"
+  }
+}

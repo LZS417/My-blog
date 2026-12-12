@@ -1,0 +1,56 @@
+/* This reader shares the site's theme without the VitePress base styles. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--vp-font-family-base); line-height: 1.5; color-scheme: light; }
+html.dark { color-scheme: dark; }
+button, input { padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; object-fit: cover; }
+.blog { overflow-wrap: anywhere; }
+.about-bio img { flex-shrink: 0; }
+.hero { height: auto; min-height: clamp(338px, 27.5vw, 495px); display: grid; }
+.hero-copy { height: auto; min-width: 0; padding-block: 36px; }
+.hero-copy h1, .hero-copy p { max-width: min(100%, 780px); }
+.hero-copy h1 span { display: inline-block; max-width: 100%; }
+.hero-copy h1 svg { height: .33em; }
+.no-posts { display: grid; justify-items: center; gap: 12px; padding: 48px 24px; text-align: center; }
+.no-posts a, .no-posts svg { color: var(--brand); }
+.no-posts a { font-weight: 600; }
+
+.DocSearch-Button { display: flex; align-items: center; justify-content: center; }
+.DocSearch-Button kbd { font: 12px var(--vp-font-family-base); padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; color: var(--muted); background: var(--surface); }
+.search-dialog { margin: 12vh auto auto; padding: 14px; width: min(560px, 94vw); color: var(--ink); max-height: 76vh; }
+.search-dialog::backdrop { background: #07193077; }
+.search-box { display: flex; align-items: center; gap: 12px; padding: 5px 8px 5px 14px; border: 2px solid var(--brand); border-radius: 10px; color: var(--brand); }
+.search-box input { flex: 1; min-width: 0; outline: none; color: var(--ink); }
+.search-results { max-height: 55vh; overflow: auto; padding-inline: 6px; }
+.search-results .empty { padding: 20px 0 6px; }
+.search-results .index-entry:last-child { border: 0; }
+.search-results .index-entry:focus-visible { outline-offset: -3px; }
+
+.vp-doc img { height: auto; margin-block: 16px; border-radius: 8px; }
+.vp-doc table { display: block; border-collapse: collapse; max-width: 100%; overflow: auto; }
+.vp-doc th, .vp-doc td { padding: 9px 14px; border: 1px solid var(--rule); text-align: left; }
+.vp-doc th, .vp-doc tr:nth-child(even) { background: var(--sheet); }
+.vp-doc blockquote { border-left: 3px solid var(--brand); margin-inline: 0; padding-left: 18px; color: var(--copy); }
+.vp-doc hr { margin: 28px 0; border: none; border-top: 1px solid var(--rule); }
+.vp-doc pre { padding: 16px 20px; border-radius: 10px; background: var(--sheet); overflow: auto; line-height: 1.65; }
+.vp-doc code { font-family: Consolas, monospace; font-size: .92em; }
+.vp-doc :not(pre) > code { padding: 2px 5px; background: var(--sheet); border-radius: 4px; color: var(--brand); }
+.toc { max-height: calc(100vh - var(--bar) - 48px); overflow: auto; }
+
+@media (min-width: 1021px) and (max-width: 1210px), (max-width: 767px) {
+  .tools .DocSearch-Button { width: 36px; height: 38px; padding: 0; min-width: 0; background: transparent; border: 0; }
+  .DocSearch-Button span, .DocSearch-Button kbd { display: none; }
+}
+@media (max-width: 1020px) {
+  .hero { min-height: 315px; }
+  .hero-copy p { max-width: 65vw; }
+}
+@media (max-width: 720px) {
+  .hero { min-height: 300px; }
+  .hero-copy p { max-width: 82vw; }
+  .bottom .wrap { text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero { min-height: 288px; }
+}
